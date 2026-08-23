@@ -19,8 +19,29 @@ const Signup = () => {
     });
   };
 
+  const validateEmail = (email) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
+  const validatePassword = (password) => {
+    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/.test(
+      password
+    );
+  };
+
+  const isPasswordValid = validatePassword(formData.password);
+
+  const isFormValid =
+    formData.name.trim().length >= 3 &&
+    validateEmail(formData.email) &&
+    isPasswordValid;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!isFormValid) {
+      return;
+    }
 
     try {
       await api.post("/auth/signup", formData);
@@ -45,27 +66,51 @@ const Signup = () => {
           type="text"
           name="name"
           placeholder="Name"
-          className="w-full border p-3 rounded mb-4"
+          value={formData.name}
           onChange={handleChange}
+          className="w-full border p-3 rounded mb-4"
         />
 
         <input
           type="email"
           name="email"
           placeholder="Email"
-          className="w-full border p-3 rounded mb-4"
+          value={formData.email}
           onChange={handleChange}
+          className="w-full border p-3 rounded mb-4"
         />
 
         <input
           type="password"
           name="password"
           placeholder="Password"
-          className="w-full border p-3 rounded mb-4"
+          value={formData.password}
           onChange={handleChange}
+          className="w-full border p-3 rounded mb-2"
         />
 
-        <button className="w-full bg-blue-600 text-white py-3 rounded">
+        <p
+          className={`text-xs mb-4 ${
+            formData.password.length === 0
+              ? "text-gray-500"
+              : isPasswordValid
+              ? "text-green-600"
+              : "text-red-500"
+          }`}
+        >
+          Password must contain at least 8 characters, 1 uppercase letter,
+          1 lowercase letter, 1 number, and 1 special character.
+        </p>
+
+        <button
+          type="submit"
+          disabled={!isFormValid}
+          className={`w-full py-3 rounded text-white transition ${
+            isFormValid
+              ? "bg-blue-600 hover:bg-blue-700"
+              : "bg-gray-400 cursor-not-allowed"
+          }`}
+        >
           Signup
         </button>
 

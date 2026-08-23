@@ -1,16 +1,18 @@
 # URL Shortener
 
-A full-stack URL Shortener built with React, Node.js, Express, Prisma, PostgreSQL, Redis, and Bloom Filter.
+A full-stack URL Shortener application built with React, Node.js, Express, Prisma, PostgreSQL, Redis, and Bloom Filter.
 
 ## Features
 
-- User Authentication (JWT)
+- User Authentication using JWT
 - URL Shortening
 - Custom Expiry Time (1–24 Hours)
+- URL Redirection
 - Click Analytics
 - Link Deletion
-- Update Expiry
+- Update Link Expiry
 - Rate Limiting
+- Redis Caching
 - Bloom Filter Optimization
 - Responsive Dashboard
 - Remaining Time Tracking
@@ -35,9 +37,25 @@ A full-stack URL Shortener built with React, Node.js, Express, Prisma, PostgreSQ
 - Redis
 - JWT Authentication
 
+## Project Structure
+
+```text
+Url_shortner
+├── backend
+├── frontend
+└── README.md
+```
+
 ## Setup
 
-### Backend
+### Clone Repository
+
+```bash
+git clone <repository-url>
+cd Url_shortner
+```
+
+## Backend Setup
 
 ```bash
 cd backend
@@ -50,13 +68,13 @@ npm run dev
 Create a `.env` file inside the backend folder:
 
 ```env
-DATABASE_URL=
-JWT_SECRET=
-REDIS_URL=
 PORT=8000
+JWT_SECRET=your_jwt_secret
+DATABASE_URL=your_postgresql_connection_string
+REDIS_URL=your_redis_connection_string
 ```
 
-### Frontend
+## Frontend Setup
 
 ```bash
 cd frontend
@@ -72,14 +90,29 @@ Create a `.env` file inside the frontend folder:
 VITE_API_BASE_URL=http://localhost:8000
 ```
 
-## Project Structure
+## Available Features
 
-```text
-Url_shortner
-├── backend
-├── frontend
-└── README.md
-```
+### Authentication
+- User Registration
+- User Login
+- Protected Routes
+
+### URL Management
+- Create Short URL
+- Custom Expiry Time
+- Copy Short URL
+- Delete URL
+- Update Expiry
+
+### Analytics
+- Total Click Count
+- Individual URL Analytics
+- Dashboard Statistics
+
+### Performance Optimizations
+- Redis Caching
+- Bloom Filter for Fast Lookup
+- API Rate Limiting
 
 ## Author
 

@@ -14,10 +14,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://url-shortener-fullstack-mu.vercel.app",
-    ],
+    origin: true,
     credentials: true,
   })
 );

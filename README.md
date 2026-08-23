@@ -1,61 +1,89 @@
 # URL Shortener
 
-A full-stack URL Shortener application built with React, Node.js, Express, Prisma, PostgreSQL, Redis, and Bloom Filter.
+A full-stack URL Shortener application built with React, Node.js, Express, Prisma, PostgreSQL, and JWT Authentication. Users can create short links, track analytics, manage expiration times, and monitor link performance through a responsive dashboard.
+
+## Live Demo
+
+Frontend:
+https://url-shortener-fullstack-mu.vercel.app
+
+Backend:
+https://url-shortener-fullstack-b2cg.onrender.com
 
 ## Features
 
-- User Authentication using JWT
+- User Authentication (JWT)
 - URL Shortening
-- Custom Expiry Time (1–24 Hours)
-- URL Redirection
+- Custom Expiry Time
 - Click Analytics
 - Link Deletion
-- Update Link Expiry
+- Update Expiry Time
 - Rate Limiting
-- Redis Caching
-- Bloom Filter Optimization
 - Responsive Dashboard
 - Remaining Time Tracking
-- Expired Link Status
+- Link Status Monitoring (Active / Expired)
 
 ## Tech Stack
 
 ### Frontend
-
 - React
-- Tailwind CSS
+- Vite
 - Axios
-- React Router DOM
-- React Hot Toast
+- React Router
+- Tailwind CSS
 
 ### Backend
-
 - Node.js
 - Express.js
 - Prisma ORM
-- PostgreSQL
-- Redis
+- PostgreSQL (Neon)
 - JWT Authentication
+- Express Rate Limit
 
 ## Project Structure
 
-```text
-Url_shortner
-├── backend
-├── frontend
+```bash
+Url_shortner/
+├── backend/
+│   ├── prisma/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── vite.config.js
+│   └── package.json
+│
 └── README.md
 ```
 
-## Setup
+## Environment Variables
 
-### Clone Repository
+### Backend (.env)
 
-```bash
-git clone <repository-url>
-cd Url_shortner
+```env
+PORT=8000
+DATABASE_URL=your_database_url
+JWT_SECRET=your_secret_key
 ```
 
-## Backend Setup
+### Frontend (.env)
+
+```env
+VITE_API_BASE_URL=https://your-backend-url.onrender.com
+```
+
+## Installation
+
+### Backend
 
 ```bash
 cd backend
@@ -63,18 +91,7 @@ npm install
 npm run dev
 ```
 
-### Backend Environment Variables
-
-Create a `.env` file inside the backend folder:
-
-```env
-PORT=8000
-JWT_SECRET=your_jwt_secret
-DATABASE_URL=your_postgresql_connection_string
-REDIS_URL=your_redis_connection_string
-```
-
-## Frontend Setup
+### Frontend
 
 ```bash
 cd frontend
@@ -82,37 +99,20 @@ npm install
 npm run dev
 ```
 
-### Frontend Environment Variables
+## Deployment
 
-Create a `.env` file inside the frontend folder:
+### Frontend
+- Vercel
 
-```env
-VITE_API_BASE_URL=http://localhost:8000
-```
+### Backend
+- Render
 
-## Available Features
+### Database
+- Neon PostgreSQL
 
-### Authentication
-- User Registration
-- User Login
-- Protected Routes
+## Screenshots
 
-### URL Management
-- Create Short URL
-- Custom Expiry Time
-- Copy Short URL
-- Delete URL
-- Update Expiry
-
-### Analytics
-- Total Click Count
-- Individual URL Analytics
-- Dashboard Statistics
-
-### Performance Optimizations
-- Redis Caching
-- Bloom Filter for Fast Lookup
-- API Rate Limiting
+Add project screenshots here.
 
 ## Author
 

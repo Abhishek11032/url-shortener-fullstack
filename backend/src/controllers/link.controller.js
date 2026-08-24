@@ -13,6 +13,7 @@ const createShortLink = async (req, res) => {
         message: "Original URL is required",
       });
     }
+
     try {
       new URL(originalUrl);
     } catch {
@@ -24,7 +25,9 @@ const createShortLink = async (req, res) => {
 
     if (
       expiryHours &&
-      (!Number.isInteger(expiryHours) || expiryHours < 1 || expiryHours > 24)
+      (!Number.isInteger(expiryHours) ||
+        expiryHours < 1 ||
+        expiryHours > 24)
     ) {
       return res.status(400).json({
         success: false,
@@ -32,21 +35,50 @@ const createShortLink = async (req, res) => {
       });
     }
 
-    const shortCode = await generateUniqueShortCode();
-
     const expiresAt = new Date();
 
-    expiresAt.setHours(expiresAt.getHours() + (expiryHours || 6));
+    expiresAt.setHours(
+      expiresAt.getHours() + (expiryHours || 6)
+    );
 
-    const link = await prisma.link.create({
-      data: {
-        originalUrl,
-        shortCode,
-        expiresAt,
-        userId: req.user.userId,
-      },
-    });
-    bloomFilter.add(shortCode);
+    let link;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const shortCode =
+          await generateUniqueShortCode();
+
+        link = await prisma.link.create({
+          data: {
+            originalUrl,
+            shortCode,
+            expiresAt,
+            userId: req.user.userId,
+          },
+        });
+
+        bloomFilter.add(shortCode);
+
+        break;
+      } catch (error) {
+        if (error.code === "P2002") {
+          console.log(
+            "Collision detected, retrying..."
+          );
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    if (!link) {
+      return res.status(500).json({
+        success: false,
+        message:
+          "Unable to generate unique short URL",
+      });
+    }
 
     return res.status(201).json({
       success: true,
@@ -66,11 +98,11 @@ const redirectToOriginalUrl = async (req, res) => {
   try {
     const { shortCode } = req.params;
     if (!bloomFilter.contains(shortCode)) {
-  return res.status(404).json({
-    success: false,
-    message: "Short URL not found",
-  });
-}
+      return res.status(404).json({
+        success: false,
+        message: "Short URL not found",
+      });
+    }
 
     const link = await prisma.link.findUnique({
       where: {
@@ -218,15 +250,10 @@ const updateLinkExpiry = async (req, res) => {
     const { id } = req.params;
     const { expiryHours } = req.body;
 
-    if (
-      !Number.isInteger(expiryHours) ||
-      expiryHours < 1 ||
-      expiryHours > 24
-    ) {
+    if (!Number.isInteger(expiryHours) || expiryHours < 1 || expiryHours > 24) {
       return res.status(400).json({
         success: false,
-        message:
-          "Expiry hours must be between 1 and 24",
+        message: "Expiry hours must be between 1 and 24",
       });
     }
 
@@ -246,9 +273,7 @@ const updateLinkExpiry = async (req, res) => {
 
     const expiresAt = new Date();
 
-    expiresAt.setHours(
-      expiresAt.getHours() + expiryHours
-    );
+    expiresAt.setHours(expiresAt.getHours() + expiryHours);
 
     const updatedLink = await prisma.link.update({
       where: {

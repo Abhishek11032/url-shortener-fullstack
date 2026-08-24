@@ -1,4 +1,5 @@
 const prisma = require("../config/prisma");
+const bloomFilter = require("../utils/bloomInstance");
 
 const { generateUniqueShortCode } = require("../services/link.service");
 
@@ -45,6 +46,7 @@ const createShortLink = async (req, res) => {
         userId: req.user.userId,
       },
     });
+    bloomFilter.add(shortCode);
 
     return res.status(201).json({
       success: true,
@@ -63,6 +65,12 @@ const createShortLink = async (req, res) => {
 const redirectToOriginalUrl = async (req, res) => {
   try {
     const { shortCode } = req.params;
+    if (!bloomFilter.contains(shortCode)) {
+  return res.status(404).json({
+    success: false,
+    message: "Short URL not found",
+  });
+}
 
     const link = await prisma.link.findUnique({
       where: {

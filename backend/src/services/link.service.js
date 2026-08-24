@@ -1,7 +1,8 @@
 const prisma = require("../config/prisma");
-const BloomFilter = require("../utils/bloomFilter");
+// const BloomFilter = require("../utils/bloomFilter");
 
-const bloomFilter = new BloomFilter();
+// const bloomFilter = new BloomFilter();
+const bloomFilter = require("../utils/bloomInstance");
 
 const CHARSET = "abcdefghjkmnpqrstuvwxyz23456789";
 
